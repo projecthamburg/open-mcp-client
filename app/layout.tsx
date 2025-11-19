@@ -30,7 +30,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased w-screen h-screen`}
       >
         <CopilotKit
-          runtimeUrl="/api/copilotkit"
+          runtimeUrl={process.env.NEXT_PUBLIC_COPILOT_RUNTIME_URL || "/api/copilotkit"}
           // agent="sample_agent"
           showDevConsole={false}
         >

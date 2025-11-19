@@ -14,10 +14,14 @@ const serviceAdapter = new LangChainAdapter({
   },
 })
 
+// Use OpenRouter API with free model
 const model = new ChatOpenAI({
-  modelName: "gpt-4o-mini",
+  modelName: process.env["OPENROUTER_MODEL"] || "alibaba/tongyi-deepresearch-30b-a3b:free",
   temperature: 0,
   apiKey: process.env["OPENAI_API_KEY"],
+  configuration: {
+    baseURL: "https://openrouter.ai/api/v1",
+  },
 });
 
 const runtime = new CopilotRuntime({
