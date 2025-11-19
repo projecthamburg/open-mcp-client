@@ -15,6 +15,12 @@ from langgraph.prebuilt import create_react_agent
 from copilotkit.langgraph import (copilotkit_exit)
 import os
 
+# OpenRouter configuration
+# Uses OpenAI-compatible API with OpenRouter's endpoint
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+# Free model from OpenRouter - can be changed via OPENROUTER_MODEL env var
+DEFAULT_MODEL = os.getenv("OPENROUTER_MODEL", "alibaba/tongyi-deepresearch-30b-a3b:free")
+
 # Define the connection type structures
 class StdioConnection(TypedDict):
     command: str
@@ -65,8 +71,12 @@ async def chat_node(state: AgentState, config: RunnableConfig) -> Command[Litera
         # Get the tools
         mcp_tools = mcp_client.get_tools()
         
-        # Create the react agent
-        model = ChatOpenAI(model="gpt-4o")
+        # Create the react agent with OpenRouter
+        # Uses OPENAI_API_KEY env var for authentication (set to OpenRouter key)
+        model = ChatOpenAI(
+            model=DEFAULT_MODEL,
+            base_url=OPENROUTER_BASE_URL,
+        )
         react_agent = create_react_agent(model, mcp_tools)
         
         # Prepare messages for the react agent
